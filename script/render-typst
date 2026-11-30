@@ -2,5 +2,6 @@
 set -eu
 cd "$(dirname "$0")/.."
 for source in assets/typst/*.typ; do
+  [ -f "$source" ] || continue
   typst compile "$source" "${source%.typ}.svg"
 done

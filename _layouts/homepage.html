@@ -2,20 +2,19 @@
 layout: default
 ---
 <header class="intro" id="about">
-  <div>
-    <p class="meta">{{ site.position }}</p>
-    <h1>Bendeguz<br>Borbely-Ipkovich</h1>
-  </div>
+  <h1>{{ site.title | escape }}</h1>
   <p class="bio">{{ page.bio | escape }}</p>
 </header>
 <img class="hero" src="{{ '/assets/img/me.jpeg' | relative_url }}" width="1964" height="1793" alt="Bendeguz writing equations on a lecture hall chalkboard." fetchpriority="high">
+{% if site.posts.size > 0 %}
 <section class="section latest" aria-labelledby="blog-heading">
   <div class="section-label">
-    <h2 id="blog-heading">Blog</h2>
+    <h2 id="blog-heading">Coffee Sesh</h2>
     <a href="{{ '/blog/' | relative_url }}">All posts</a>
   </div>
   {% for post in site.posts limit:1 %}
     {% include post-summary.html heading="h3" %}
   {% endfor %}
 </section>
+{% endif %}
 {{ content }}

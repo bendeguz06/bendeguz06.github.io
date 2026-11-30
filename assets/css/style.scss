@@ -53,7 +53,8 @@ p { margin: .65em 0 0; }
 .footer h2 { font-size: 1.45rem; }
 .contacts { font-size: .95rem; }
 .page-heading { margin: 4rem 0 2rem; }
-.page-heading p, .bio { font-size: 1.1rem; }
+.bio { font-size: clamp(1.3rem, 2vw, 1.65rem); line-height: 1.45; }
+.page-heading p { font-size: 1.1rem; }
 .post-list { border-block: 1px solid var(--line); }
 .post-list .summary { padding: 2rem 0; }
 .post-list .summary + .summary { border-top: 1px solid var(--line); }

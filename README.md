@@ -3,7 +3,7 @@
 Build the site with `bundle install` and `bundle exec jekyll build`. Use
 `bundle exec jekyll serve` to preview it locally.
 
-## Blog posts
+## Coffee Sesh posts
 
 Add a Markdown file at `_posts/YYYY-MM-DD-title.md` with `title` and
 `description` in its YAML front matter. Jekyll uses the post layout, lists the
@@ -22,5 +22,4 @@ generated SVG together. Embed it in a post with descriptive alternative text:
 ![Description of the figure]({{ '/assets/typst/figure.svg' | relative_url }})
 ```
 
-GitHub Pages serves these figures as static files. The Rule 90 post includes
-a working example of both formats.
+GitHub Pages serves these figures as static files.
