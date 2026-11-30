@@ -1,14 +1,21 @@
 title: Bendeguz Borbely-Ipkovich
-position: Physics BSc @ ETH Zurich
-#affiliation: TBD
+description: Projects and notes on physics, mathematics, and computation.
+position: Physics BSc at ETH Zurich
 email: borbely06@protonmail.com
-keywords: minimal academic
 github_link: https://github.com/bendeguz06
 linkedin: https://www.linkedin.com/in/bendeguz-borbely-ipkovich-4996bb3b3/
 youtube: https://www.youtube.com/@bendeguz06
-avatar: ./assets/img/avatar.png
-google_analytics: UA-111540567-4
-favicon: ./assets/img/favicon.png
-favicon_dark: ./assets/img/favicon-dark.png
-canonical: https://bendeguz06.github.io/
-remote_theme: yaoyao-liu/strata-academic
+instagram: https://www.instagram.com/bendeguzzz0/
+url: https://bendeguz06.github.io
+permalink: /blog/:title/
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+exclude:
+  - CLAUDE.md
+  - README.md
+  - script
+  - strata-academic.gemspec

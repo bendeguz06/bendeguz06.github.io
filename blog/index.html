@@ -1,0 +1,14 @@
+---
+layout: default
+title: Blog
+description: Notes on physics, mathematics, and computation.
+---
+<header class="page-heading">
+  <h1>Blog</h1>
+  <p>{{ page.description }}</p>
+</header>
+<div class="post-list">
+  {% for post in site.posts %}
+    {% include post-summary.html heading="h2" %}
+  {% endfor %}
+</div>

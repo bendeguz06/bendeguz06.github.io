@@ -1,22 +1,46 @@
 ---
 layout: homepage
+bio: I'm 20, born in Hungary, and I've just started my first semester of the Physics BSc at ETH Zurich.
 ---
 
-## About
-
-I'm 20, born in Hungary, and I've just started my first semester of the Physics BSc at ETH Zurich.
-
+<section class="section" aria-labelledby="projects" markdown="1">
 ## Projects
-- <a href="https://polya.live/">**Polya:**</a> *A community-based problem-solving platform for students of mathematics and physics*, <a href="https://github.com/Polya-gh/">GitHub</a>  (2026-2026)
-- **Cellular Automata:** *Building cellular automaton hobby projects*, <a href="https://bendeguz06.github.io/cellular-automata/">Have a look</a> &  <a href="https://github.com/bendeguz06/cellular-automata" target="_blank">GitHub</a> (2026-)
-- **VWA thesis:** <a href="assets/VWA_final.pdf" target="_blank">*Die Eisriesen: Ein Blick auf Uranus und Neptun*</a>  & <a href="assets/ppt_vwa_final.pdf" target="_blank">Defense PDF</a> (2024-26)
-- **Py3Molecule:** *Interactive 3D visualization of molecules* <a href="https://www.youtube.com/watch?v=tOCXapYg7sU" target="_blank">Showcase</a> & <a href="https://github.com/bendeguz06/Py3Molecule" target="_blank">GitHub</a> (2025)
+{: #projects }
 
-## Selected Competitions
-- **Athletica Galactica Finalist:** Hungarian IOAA Qualifying Competition, <a href="assets/athletica_galactica_certificate.png" target="_blank">Certificate</a> (2024/25, Budapest, did not attend finals)
-- **PRAMUN XVII:** Represented Republic of Korea \| Disarmament 2  (2025, Prague)
-- **CanSat - ESERO Austria:** Can-sized satellite building competition, <a href="https://www.youtube.com/watch?v=yM3BTNvkPlo&t" target="_blank">Aftermovie</a> (2024/25, Linz)
+<div class="entries" markdown="1">
+### Polya
+A community-based problem-solving platform for students of mathematics and physics.<br>
+[Website](https://polya.live/) · [GitHub](https://github.com/Polya-gh/) · 2026
 
-## Contact
+### Cellular Automata
+Building cellular automaton hobby projects.<br>
+[Have a look](https://bendeguz06.github.io/cellular-automata/) · [GitHub](https://github.com/bendeguz06/cellular-automata) · 2026–present
 
-[Email](mailto:{{ site.email }}) · [Instagram](https://www.instagram.com/bendeguzzz0/)
+### VWA thesis
+*Die Eisriesen: Ein Blick auf Uranus und Neptun*<br>
+[Thesis (PDF)]({{ '/assets/VWA_final.pdf' | relative_url }}) · [Defense (PDF)]({{ '/assets/ppt_vwa_final.pdf' | relative_url }}) · 2024–26
+
+### Py3Molecule
+Interactive 3D visualization of molecules.<br>
+[Showcase](https://www.youtube.com/watch?v=tOCXapYg7sU) · [GitHub](https://github.com/bendeguz06/Py3Molecule) · 2025
+</div>
+</section>
+
+<section class="section" aria-labelledby="selected-competitions" markdown="1">
+## Selected competitions
+{: #selected-competitions }
+
+<div class="entries" markdown="1">
+### Athletica Galactica Finalist
+Hungarian IOAA Qualifying Competition. Qualified for the finals in Budapest and did not attend.<br>
+[Certificate]({{ '/assets/athletica_galactica_certificate.png' | relative_url }}) · 2024/25
+
+### PRAMUN XVII
+Represented the Republic of Korea in Disarmament 2.<br>
+Prague · 2025
+
+### CanSat – ESERO Austria
+Can-sized satellite building competition.<br>
+[Aftermovie](https://www.youtube.com/watch?v=yM3BTNvkPlo&t) · Linz · 2024/25
+</div>
+</section>
