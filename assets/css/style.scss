@@ -64,6 +64,9 @@ p { margin: .65em 0 0; }
 .prose p { margin: 1.2rem 0; }
 .prose pre, .katex-display { display: block; overflow-x: auto; padding: .5rem 0; }
 .typst-figure { display: block; margin: 1.8rem auto; width: min(100%, 27rem); height: auto; }
+@media (min-width: 64rem) {
+  .masthead nav { font-size: 1.35rem; }
+}
 @media (max-width: 43rem) {
   .intro, .section { grid-template-columns: 1fr; gap: 1rem; }
   .bio { margin: 0; max-width: 45ch; }
