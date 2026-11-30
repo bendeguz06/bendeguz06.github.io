@@ -9,20 +9,20 @@ bio: I'm 20, born in Hungary, and I've just started my first semester of the Phy
 
 <div class="entries" markdown="1">
 ### [Polya](https://github.com/Polya-gh/)
-A community-based problem-solving platform for students of mathematics and physics.<br>
-2026
+<span class="meta">2026</span><br>
+A community-based problem-solving platform for students of mathematics and physics.
 
 ### [Cellular Automata](https://github.com/bendeguz06/cellular-automata)
-Building cellular automaton hobby projects.<br>
-2026–present
+<span class="meta">2026</span><br>
+Building cellular automaton hobby projects.
 
-### VWA thesis
-*Die Eisriesen: Ein Blick auf Uranus und Neptun*<br>
-2024–26
+### [VWA thesis]({{ '/assets/VWA_final.pdf' | relative_url }})
+<span class="meta">2024–26</span><br>
+*Die Eisriesen: Ein Blick auf Uranus und Neptun*
 
 ### [Py3Molecule](https://github.com/bendeguz06/Py3Molecule)
-Interactive 3D visualization of molecules.<br>
-2025
+<span class="meta">2025</span><br>
+Interactive 3D visualization of molecules.
 </div>
 </section>
 
