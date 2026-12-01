@@ -60,6 +60,7 @@ p { margin: .65em 0 0; }
 .post-list .summary + .summary { border-top: 1px solid var(--line); }
 .post { max-width: 45rem; margin: 3rem auto; }
 .post h1 { margin: 1rem 0; font-size: clamp(2.55rem, 6vw, 4.6rem); }
+.article-intro { margin: 0 0 1rem; font-size: 1.2rem; line-height: 1.5; }
 .prose { margin-top: 2rem; font: 1.17rem/1.7 var(--font); }
 .prose p { margin: 1.2rem 0; }
 .prose pre, .katex-display { display: block; overflow-x: auto; padding: .5rem 0; }
