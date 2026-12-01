@@ -8,7 +8,7 @@ bio: I'm 20, born in Hungary, and I've just started my first semester of the Phy
 {: #projects }
 
 <div class="entries" markdown="1">
-### [Mitty]({% post_url 2026-11-30-mitty %})
+### [Mitty](https://github.com/bendeguz06/mitty)
 <span class="meta">2026</span><br>
 An AI tool that translates math and physics exercises into formal statements in Lean.
 
