@@ -1,0 +1,25 @@
+media:
+  input: assets/sesh
+  output: /assets/sesh
+content:
+  - name: posts
+    label: Coffee Sesh
+    type: collection
+    path: _posts
+    filename: '{year}-{month}-{day}-{primary}.md'
+    fields:
+      - {name: title, label: Headline, type: string, required: true}
+      - {name: description, label: Short introduction, type: text, required: true}
+      - {name: body, label: Article (Markdown), type: text, required: true}
+      - name: channels
+        label: Prepare for social sharing
+        type: select
+        options:
+          multiple: true
+          values:
+            - {value: x, label: X}
+            - {value: linkedin, label: LinkedIn}
+            - {value: instagram, label: Instagram}
+      - {name: caption, label: Social caption (optional), type: text}
+      - {name: social_image, label: Social image (for Instagram), type: image}
+      - {name: published, label: Publish on Coffee Sesh, type: boolean, default: false}

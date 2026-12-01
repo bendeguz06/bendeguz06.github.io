@@ -1,0 +1,19 @@
+---
+layout: null
+---
+[
+  {%- assign first_item = true -%}
+  {%- for post in site.posts -%}
+    {%- if post.channels.size > 0 -%}
+      {%- unless first_item -%},{%- endunless -%}
+      {
+        "url": {{ post.url | absolute_url | jsonify }},
+        "title": {{ post.title | jsonify }},
+        "caption": {{ post.caption | default: post.description | jsonify }},
+        "channels": {{ post.channels | jsonify }},
+        "image": {% if post.social_image %}{{ post.social_image | absolute_url | jsonify }}{% else %}null{% endif %}
+      }
+      {%- assign first_item = false -%}
+    {%- endif -%}
+  {%- endfor -%}
+]

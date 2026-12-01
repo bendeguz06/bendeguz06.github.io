@@ -5,6 +5,33 @@ Build the site with `bundle install` and `bundle exec jekyll build`. Use
 
 ## Coffee Sesh posts
 
+Open [Pages CMS](https://app.pagescms.org), sign in with GitHub, and grant
+the editor access to this repository. Select the repository and its `master`
+branch. Open **Coffee Sesh** and create an entry.
+
+1. Write the headline, a short introduction and the article in Markdown.
+2. Save with **Publish on Coffee Sesh** off to keep a draft off the website.
+   Drafts are committed to GitHub and visible to anyone who can read the repository.
+3. Optionally select any combination of X, LinkedIn and Instagram. Add a
+   caption or use the introduction. Upload a share image for Instagram.
+4. Turn **Publish on Coffee Sesh** on and save. After GitHub Pages builds,
+   the article appears in Coffee Sesh and the newest entry appears on the homepage.
+
+### Connecting social accounts later
+
+The site builds a [sharing feed](https://bendeguz06.github.io/blog/sharing.json)
+from published entries with selected channels. Each record includes the article
+URL, channels, caption and optional image. You can use these for manual sharing
+now. Selecting a channel records your intent. Automatic delivery requires a
+separately connected publisher.
+
+When connecting a publisher, have it read the deployed feed, send only to the
+selected accounts, and record a successful delivery per article URL and
+channel. Retry failed deliveries individually and require an image before
+sending to Instagram. Keep account tokens in the publisher's secret storage.
+
+### Writing directly in the repository
+
 Add a Markdown file at `_posts/YYYY-MM-DD-title.md` with `title` and
 `description` in its YAML front matter. Jekyll uses the post layout, lists the
 post at `/blog/`, and shows the newest entry on the homepage.
