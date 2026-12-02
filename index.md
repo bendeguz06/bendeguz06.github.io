@@ -8,10 +8,6 @@ bio: I'm 20, born in Hungary, and I've just started my first semester of the Phy
 {: #projects }
 
 <div class="entries" markdown="1">
-### [Mitty](https://github.com/bendeguz06/mitty)
-<span class="meta">2026</span><br>
-Mitty is a research project on logic-first AI agents for symbolic reasoning
-
 ### [Polya](https://github.com/Polya-gh/)
 <span class="meta">2026</span><br>
 A community-based problem-solving platform for students of mathematics and physics.
