@@ -18,3 +18,5 @@ exclude:
   - README.md
   - script
   - strata-academic.gemspec
+collections:
+  - mitty_results

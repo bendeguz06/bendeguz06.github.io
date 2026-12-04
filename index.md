@@ -10,7 +10,7 @@ bio: I'm 20, born in Hungary, and I've just started my first semester of the Phy
 <div class="entries" markdown="1">
 ### [Mitty]({{ '/mitty/' | relative_url }})
 <span class="meta">2026</span><br>
-A research lab for mathematics and physics. Follow a black hole counterexample from the paper’s equations to a Lean proof.
+Solve physics problems from your laptop, with proofs and counterexamples checked in Lean.
 
 ### [Polya](https://github.com/Polya-gh/)
 <span class="meta">2026</span><br>

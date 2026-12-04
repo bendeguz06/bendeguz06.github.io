@@ -50,3 +50,7 @@ generated SVG together. Embed it in a post with descriptive alternative text:
 ```
 
 GitHub Pages serves these figures as static files.
+
+## Mitty proofs and disproofs
+
+Add a result to `_mitty_results/<slug>.html` with a title, date and unique HTML anchor in its front matter. Put its replayable Lean source in `mitty/proofs/<slug>.lean`. The project page displays the source and offers the same file for download. Jekyll checks for the matching file when building the page.
