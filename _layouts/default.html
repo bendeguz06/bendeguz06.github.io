@@ -17,6 +17,7 @@
       <a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' %} aria-current="page"{% elsif page.layout == 'post' %} aria-current="location"{% endif %}>Coffee Sesh</a>
       <a href="#contact">Contact</a>
     </nav>
+    {% if page.repository %}<a class="repo-link" href="{{ page.repository | escape }}" aria-label="Mitty on GitHub">GitHub</a>{% endif %}
   </header>
   <main class="frame" id="main">{{ content }}</main>
   <footer class="frame footer" id="contact">

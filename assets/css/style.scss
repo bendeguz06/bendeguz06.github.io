@@ -76,3 +76,27 @@ p { margin: .65em 0 0; }
   nav { gap: .8rem; }
   .masthead { padding: 1rem 0; }
 }
+
+.repo-link {
+  border: 1px solid var(--line);
+  border-radius: .25rem;
+  padding: .25rem .85rem;
+  text-decoration: none;
+}
+.repo-link:hover { border-color: var(--accent); text-decoration: underline; }
+.mitty .intro { border-bottom: 1px solid var(--line); }
+.mitty .entries { min-width: 0; }
+.mitty .entries p + p { margin-top: .8em; }
+.mitty .certificate {
+  border-left: 2px solid var(--accent);
+  padding: .35rem 1rem;
+  font-size: clamp(1.2rem, 2.4vw, 1.75rem);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.mitty dl { margin: 0; }
+.mitty dl div { display: flex; align-items: baseline; gap: 1rem; padding: .45rem 0; border-bottom: 1px solid var(--line); }
+.mitty dt { flex: 1; }
+.mitty dd { margin: 0; font-size: 1.35rem; font-variant-numeric: lining-nums tabular-nums; }
+.mitty ol { margin: 0; padding-left: 1.6rem; }
+.mitty li + li { margin-top: 1.6rem; }
+.mitty pre { overflow-x: auto; padding: .75rem 1rem; background: #f3f1f4; font-size: .93rem; }
