@@ -14,15 +14,11 @@ repository: https://github.com/bendeguz06/mitty
   <section class="section" aria-labelledby="result">
     <div><h2 id="result">A black hole counterexample</h2><p class="meta"><time datetime="2026-12-04">4 December 2026</time></p></div>
     <div class="entries">
-      <h3>One spin is enough</h3>
-      <p>Mann, Pourhassan and Dehghani proposed a bound relating a black hole’s mass to its thermodynamic volume. In Result 2 of their preprint, they report that asymptotically flat Myers–Perry black holes with a single spin obey the bound in every spacetime dimension <i>D</i> ≥ 5. Writing <i>x</i> = (<i>a</i>/<i>r</i><sub>+</sub>)², their mass and volume formulas reduce the proposed bound to (1 + <i>x</i>)<sup>2/(<i>D</i>−3)</sup> ≥ 1 + <i>x</i>/(<i>D</i>−2).</p>
-      <p>Take <strong>six spacetime dimensions</strong>, a horizon radius <i>r</i><sub>+</sub> = 1 and rotation parameter <i>a</i> = 10. The mass is positive and the temperature is 103/(404π), also positive. Substituting into the left inequality of equation (48) gives the proposed comparison 101<sup>1/3</sup> ≥ 2626<sup>1/5</sup>. Raising both positive sides to the fifteenth power gives an exact test.</p>
-      <p class="certificate">101<sup>5</sup> = 10,510,100,501<br>2626<sup>3</sup> = 18,108,570,376</p>
-      <p>The mass side is strictly smaller. This refutes the single-spin thermo-volumetric bound in v1. The separate reverse isoperimetric inequality and the authors’ conjecture about dynamical instability remain outside the scope of this counterexample.</p>
-      <h3>What Lean checked</h3>
-      <p>Lean 4.24 checked the six-dimensional counterexample and six supporting lemmas. The physical interpretation uses the paper’s mass and volume formulas and a separate review of the horizon and temperature. Three project agents also reviewed a written argument giving the failure region for every <i>D</i> ≥ 6. In six dimensions it begins at (<i>a</i>/<i>r</i><sub>+</sub>)² &gt; 26 + 6√21. The Lean proof covers the explicit witness.</p>
-      <p>Earlier work by Altamirano and colleagues already showed how the thermodynamic volume can grow without bound at fixed mass. Mitty’s result gives an explicit witness for the later claim.</p>
-      <p><a href="https://arxiv.org/html/2609.14108v1">Original paper, equations (48)–(50)</a> · <a href="https://arxiv.org/abs/1401.2586">Earlier volume calculation</a> · <a href="{{ checkpoint }}problems/myers-perry-single-spin-thermo-volumetric-inequality/verification.md">Verification record</a></p>
+      <p>Result 2 claims that every asymptotically flat, singly spinning Myers–Perry black hole in <i>D</i> ≥ 5 satisfies the thermo-volumetric bound. With <i>x</i> = (<i>a</i>/<i>r</i><sub>+</sub>)², equations (49)–(50) reduce the left inequality of (48) to</p>
+      <p class="certificate">(1 + <i>x</i>)<sup>2/(<i>D</i>−3)</sup> ≥ 1 + <i>x</i>/(<i>D</i>−2).</p>
+      <p>Take <i>D</i> = 6, <i>r</i><sub>+</sub> = 1 and <i>a</i> = 10. Then <i>x</i> = 100, so the bound requires 101<sup>2/3</sup> ≥ 26. The exact cubes disprove it.</p>
+      <p class="certificate">101² = 10,201 &lt; 17,576 = 26³.</p>
+      <p>This counterexample also disproves the equivalent comparison ℛ<sub>PII</sub> ≥ ℛ<sub>RII</sub> in (51). <a href="https://arxiv.org/html/2609.14108v1#S5.E48">Original inequalities</a> · <a href="{{ checkpoint }}problems/myers-perry-single-spin-thermo-volumetric-inequality/verification.md">Proof record</a></p>
     </div>
   </section>
 
@@ -74,9 +70,7 @@ python3 -m mitty codex attack - &lt; conjecture.txt</code></pre>
       <h3><a href="{{ page.repository }}/tree/main">main</a></h3>
       <p>The default branch for installation. The <a href="{{ page.repository }}/tree/first-physics-result">first-physics-result</a> tag preserves the code, ledger and proof artifacts used for this page.</p>
       <h3><a href="{{ page.repository }}/tree/codex">codex</a></h3>
-      <p>The Codex workflow branch. On 4 December it shared the same research checkpoint as main (<code>fbd1b2b</code>), so the default branch already includes the Codex runner.</p>
-      <h3><a href="{{ page.repository }}/tree/mitty/lean-first-mvp">mitty/lean-first-mvp</a></h3>
-      <p>The earlier Lean-first prototype, including the Analysis I and II pilot. It predates the black hole result.</p>
+      <p>The Codex workflow branch includes the first physics checkpoint. The Codex runner is also available on main.</p>
       <h3>Upstream</h3>
       <p>Mitty is a fork of <a href="https://github.com/TRBF/kogaion">Kogaion</a>. Its discovery process, literature checks and adversarial review come from that project. Mitty adds reviewed Lean statements, kernel verification and a store of reusable proofs. <a href="https://kogaion-lab.com/">Visit the Kogaion lab</a>.</p>
     </div>
