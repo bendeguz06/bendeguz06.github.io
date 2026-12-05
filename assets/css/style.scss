@@ -72,9 +72,10 @@ p { margin: .65em 0 0; }
   .bio { margin: 0; max-width: 45ch; }
 }
 @media (max-width: 43rem) {
-  .hero { aspect-ratio: 1.5; object-fit: cover; }
+  .frame { width: 90%; }
+  .hero { width: 80%; margin-inline: auto; aspect-ratio: 1.5; object-fit: cover; }
   .section { padding-block: 2rem; }
-  nav { gap: .4rem .65rem; font-size: .95rem; }
+  nav { gap: .8rem; }
   .masthead { padding: 1rem 0; }
 }
 
