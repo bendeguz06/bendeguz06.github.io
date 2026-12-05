@@ -14,7 +14,7 @@ repository: https://github.com/bendeguz06/mitty
   {% assign results = site.mitty_results | sort: 'date' | reverse %}
   {% for result in results %}
     <section class="section" aria-labelledby="{{ result.anchor }}">
-      <div><h2 id="{{ result.anchor }}">Research note</h2><p class="meta"><time datetime="{{ result.date | date: '%Y-%m-%d' }}">{{ result.date | date: '%-d %B %Y' }}</time></p></div>
+      <div><h2 id="{{ result.anchor }}">{{ result.short_title | default: result.title | escape }}</h2><p class="meta"><time datetime="{{ result.date | date: '%Y-%m-%d' }}">{{ result.date | date: '%-d %B %Y' }}</time></p></div>
       <div class="entries result-description">
         <h3><a href="{{ result.url | relative_url }}">{{ result.title | escape }}</a></h3>
         <p>{{ result.description | escape }}</p>
