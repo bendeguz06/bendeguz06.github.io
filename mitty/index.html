@@ -21,21 +21,6 @@ repository: https://github.com/bendeguz06/mitty
       <div><p class="total">{{ partial }}</p><h3>Partial results</h3><p>The claim was checked by computer for small cases only. These problems are not settled.</p></div>
       <div><p class="total">70</p><h3>Supporting lemmas</h3><p>Smaller statements Lean verified on the way to the settled results, kept for reuse in later proofs.</p></div>
     </div>
-    <div class="table-wrap">
-      <table class="results-table">
-        <thead><tr><th scope="col">Problem</th><th scope="col">Status</th><th scope="col">What was shown</th><th scope="col">How it was checked</th></tr></thead>
-        <tbody>
-        {% for pass in (1..2) %}{% for result in results %}{% if pass == 1 and result.partial %}{% continue %}{% endif %}{% if pass == 2 and result.partial != true %}{% continue %}{% endif %}
-          <tr>
-            <td data-l="Problem"><a href="{{ result.url | relative_url }}">{{ result.short_title | default: result.title | escape }}</a></td>
-            <td data-l="Status">{% if result.partial %}<span class="status partial">Partial</span>{% else %}<span class="status settled">Settled</span>{% endif %}</td>
-            <td data-l="What was shown">{{ result.outcome | escape }}</td>
-            <td data-l="How it was checked">{{ result.checked_by | escape }}</td>
-          </tr>
-        {% endfor %}{% endfor %}
-        </tbody>
-      </table>
-    </div>
   </section>
 
   {% for pass in (1..2) %}{% for result in results %}{% if pass == 1 and result.partial %}{% continue %}{% endif %}{% if pass == 2 and result.partial != true %}{% continue %}{% endif %}
