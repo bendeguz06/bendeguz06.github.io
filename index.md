@@ -1,6 +1,6 @@
 ---
 layout: homepage
-bio: I'm 20, born in Hungary, and I've just started my first semester of the Physics BSc at ETH Zurich.
+bio: I'm a first-year physics student at ETH Zürich
 ---
 
 <section class="section" aria-labelledby="projects" markdown="1">
