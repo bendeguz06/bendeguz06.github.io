@@ -1,14 +1,14 @@
 ---
 layout: default
 title: Mitty
-description: Solve physics problems from your laptop. Explore Mitty’s black hole counterexample and its Lean proof.
+description: Solve physics with Claude Code. Explore Mitty’s black hole counterexample and its Lean proof.
 repository: https://github.com/bendeguz06/mitty
 ---
 {% assign checkpoint = page.repository | append: '/blob/fbd1b2bcbf0f964e27ec0be37314a62651c744e2/' %}
 <article class="mitty">
   <header class="intro">
     <h1>Mitty</h1>
-    <p class="bio">Solve physics problems from your laptop.</p>
+    <p class="bio">Solve physics with Claude Code.</p>
   </header>
 
   {% assign results = site.mitty_results | sort: 'date' | reverse %}

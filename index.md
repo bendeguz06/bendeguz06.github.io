@@ -10,7 +10,7 @@ bio: I'm 20, born in Hungary, and I've just started my first semester of the Phy
 <div class="entries" markdown="1">
 ### [Mitty]({{ '/mitty/' | relative_url }})
 <span class="meta">2026</span><br>
-Solve physics problems from your laptop, with proofs and counterexamples checked in Lean.
+Solve physics with Claude Code. Lean checks the proofs and counterexamples.
 
 ### [Polya](https://github.com/Polya-gh/)
 <span class="meta">2026</span><br>
