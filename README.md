@@ -54,3 +54,9 @@ GitHub Pages serves these figures as static files.
 ## Mitty proofs and disproofs
 
 Add a result to `_mitty_results/<slug>.html` with a title, date and unique HTML anchor in its front matter. Put its replayable Lean source in `mitty/proofs/<slug>.lean`. The project page displays the source and offers the same file for download. Jekyll checks for the matching file when building the page.
+
+## Cloudflare Pages
+
+The personal site also supports Cloudflare Pages. Both hosts serve the same Jekyll build, including Mitty at `/mitty/`. The publishing branch is `master`.
+
+For the first deployment, create the Pages project named in `wrangler.toml` with `master` as its production branch, run `bundle exec jekyll build`, then run `npx wrangler pages deploy _site --branch master`. For subsequent deployments from GitHub, set the repository secret `CLOUDFLARE_API_TOKEN` to a Cloudflare token with Pages Edit access and the Actions variable `CLOUDFLARE_ACCOUNT_ID` to the account ID. Run the Cloudflare Pages workflow once or push a change to `master`.

@@ -3,8 +3,24 @@ title: A black hole counterexample
 anchor: result
 date: 2026-12-04
 ---
-<p>Result 2 claims that every asymptotically flat, singly spinning Myers–Perry black hole in <i>D</i> ≥ 5 satisfies the thermo-volumetric bound. With <i>x</i> = (<i>a</i>/<i>r</i><sub>+</sub>)², equations (49)–(50) reduce the left inequality of (48) to</p>
-<p class="certificate">(1 + <i>x</i>)<sup>2/(<i>D</i>−3)</sup> ≥ 1 + <i>x</i>/(<i>D</i>−2).</p>
-<p>Take <i>D</i> = 6, <i>r</i><sub>+</sub> = 1 and <i>a</i> = 10. Then <i>x</i> = 100, so the bound requires 101<sup>2/3</sup> ≥ 26. The exact cubes disprove it.</p>
-<p class="certificate">101² = 10,201 &lt; 17,576 = 26³.</p>
-<p>This counterexample also disproves the equivalent comparison ℛ<sub>PII</sub> ≥ ℛ<sub>RII</sub> in (51). <a href="https://arxiv.org/html/2609.14108v1#S5.E48">Original inequalities</a> · <a href="https://github.com/bendeguz06/mitty/blob/fbd1b2bcbf0f964e27ec0be37314a62651c744e2/problems/myers-perry-single-spin-thermo-volumetric-inequality/verification.md">Proof record</a></p>
+<p>For an asymptotically flat Myers–Perry black hole with one nonzero spin, Result 2 asserts a lower bound on mass at fixed thermodynamic volume in every spacetime dimension <math><mi>D</mi><mo>≥</mo><mn>5</mn></math>. In units with <math><mi>G</mi><mo>=</mo><mn>1</mn></math>, the left inequality of (48) reads</p>
+<div class="result-equation mass-volume">
+  <math display="block">
+    <msup><mrow><mo>(</mo><mfrac><mrow><mn>16</mn><mi>π</mi><mi>M</mi></mrow><mrow><mo>(</mo><mi>D</mi><mo>−</mo><mn>2</mn><mo>)</mo><mi>ω</mi></mrow></mfrac><mo>)</mo></mrow><mrow><mn>1</mn><mo>/</mo><mo>(</mo><mi>D</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow></msup>
+  </math>
+  <math display="block">
+    <mo>≥</mo>
+    <msup><mrow><mo>(</mo><mfrac><mrow><mo>(</mo><mi>D</mi><mo>−</mo><mn>1</mn><mo>)</mo><mi>V</mi></mrow><mi>ω</mi></mfrac><mo>)</mo></mrow><mrow><mn>1</mn><mo>/</mo><mo>(</mo><mi>D</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow></msup>
+  </math>
+</div>
+<p>Here <math><mi>ω</mi></math> is the area of the unit <math><mo>(</mo><mi>D</mi><mo>−</mo><mn>2</mn><mo>)</mo></math>-sphere. Set the horizon radius <math><msub><mi>r</mi><mo>+</mo></msub><mo>=</mo><mn>1</mn></math> and spin parameter <math><mi>a</mi><mo>=</mo><mn>10</mn></math> in six dimensions. The mass and Hawking temperature are positive. Substituting the mass and volume from (49)–(50), the bound requires</p>
+<div class="result-equation">
+  <math display="block"><msup><mn>101</mn><mrow><mn>1</mn><mo>/</mo><mn>3</mn></mrow></msup><mo>≥</mo><msup><mn>2626</mn><mrow><mn>1</mn><mo>/</mo><mn>5</mn></mrow></msup><mtext>.</mtext></math>
+</div>
+<p>Raising both sides to the fifteenth power gives the exact comparison</p>
+<div class="result-equation">
+  <math display="block"><msup><mn>101</mn><mn>5</mn></msup><mo>&lt;</mo><msup><mn>2626</mn><mn>3</mn></msup></math>
+  <math display="block"><mn>10 510 100 501</mn><mo>&lt;</mo><mn>18 108 570 376</mn><mtext>.</mtext></math>
+</div>
+<p>This refutes the mass–volume bound in (48) and its equivalent form <math><msub><mi>ℛ</mi><mtext>PII</mtext></msub><mo>≥</mo><msub><mi>ℛ</mi><mtext>RII</mtext></msub></math> in (51).</p>
+<p class="result-source"><a href="https://arxiv.org/html/2609.14108v1#S5.E48" aria-label="Paper on arXiv, equation 48">Paper</a> <span>· Mann, Pourhassan &amp; Dehghani, arXiv:2609.14108v1</span></p>

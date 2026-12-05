@@ -17,11 +17,11 @@ repository: https://github.com/bendeguz06/mitty
     {% capture proof_code %}{% include_relative {{ proof_path }} %}{% endcapture %}
     <section class="section" aria-labelledby="{{ result.anchor }}">
       <div><h2 id="{{ result.anchor }}">{{ result.title | escape }}</h2><p class="meta"><time datetime="{{ result.date | date: '%Y-%m-%d' }}">{{ result.date | date: '%-d %B %Y' }}</time></p></div>
-      <div class="entries">
+      <div class="entries result-description">
         {{ result.content }}
         <details class="lean-proof">
-          <summary>View Lean code</summary>
-          <p><a href="{{ proof_path }}" download>Download the Lean file</a></p>
+          <summary>Read the Lean proof</summary>
+          <p><a href="{{ proof_path }}" download>Download proof (.lean)</a></p>
           <pre><code>{{ proof_code | escape }}</code></pre>
         </details>
       </div>
