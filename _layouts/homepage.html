@@ -3,9 +3,12 @@ layout: default
 ---
 <header class="intro" id="about">
   <h1>{{ site.title | escape }}</h1>
-  <p class="bio">{{ page.bio | escape }}</p>
 </header>
 <img class="hero" src="{{ '/assets/img/NEWME.jpg' | relative_url }}" width="1715" height="898" alt="Bendeguz wearing a scarf and earbuds by a row of windows." fetchpriority="high">
+<section class="section" aria-labelledby="abstract">
+  <h2 id="abstract">Abstract</h2>
+  <p>{{ page.bio | escape }}</p>
+</section>
 {% if site.posts.size > 0 %}
 <section class="section latest" aria-labelledby="blog-heading">
   <div class="section-label">
