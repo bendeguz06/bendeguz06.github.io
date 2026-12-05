@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Mitty
-description: Solve physics with Claude Code. Explore Mitty’s black hole counterexample and its Lean proof.
+description: Solve physics with Claude Code. See Mitty’s research results, what is settled and what is partial, with their Lean proofs.
 repository: https://github.com/bendeguz06/mitty
 ---
 {% assign checkpoint = page.repository | append: '/blob/fbd1b2bcbf0f964e27ec0be37314a62651c744e2/' %}
@@ -12,28 +12,42 @@ repository: https://github.com/bendeguz06/mitty
   </header>
 
   {% assign results = site.mitty_results | sort: 'date' | reverse %}
-  {% for result in results %}
+  {% assign settled = 0 %}{% assign partial = 0 %}
+  {% for result in results %}{% if result.partial %}{% assign partial = partial | plus: 1 %}{% else %}{% assign settled = settled | plus: 1 %}{% endif %}{% endfor %}
+  <section class="results-overview" aria-labelledby="results">
+    <h2 id="results">Mitty’s research results</h2>
+    <div class="totals">
+      <div><p class="total">{{ settled }}</p><h3>Problems settled</h3><p>The full claim was proved or disproved, and Lean’s kernel checked the proof.</p></div>
+      <div><p class="total">{{ partial }}</p><h3>Partial results</h3><p>The claim was checked by computer for small cases only. These problems are not settled.</p></div>
+      <div><p class="total">70</p><h3>Supporting lemmas</h3><p>Smaller statements Lean verified on the way to the settled results, kept for reuse in later proofs.</p></div>
+    </div>
+    <div class="table-wrap">
+      <table class="results-table">
+        <thead><tr><th scope="col">Problem</th><th scope="col">Status</th><th scope="col">What was shown</th><th scope="col">How it was checked</th></tr></thead>
+        <tbody>
+        {% for pass in (1..2) %}{% for result in results %}{% if pass == 1 and result.partial %}{% continue %}{% endif %}{% if pass == 2 and result.partial != true %}{% continue %}{% endif %}
+          <tr>
+            <td data-l="Problem"><a href="{{ result.url | relative_url }}">{{ result.short_title | default: result.title | escape }}</a></td>
+            <td data-l="Status">{% if result.partial %}<span class="status partial">Partial</span>{% else %}<span class="status settled">Settled</span>{% endif %}</td>
+            <td data-l="What was shown">{{ result.outcome | escape }}</td>
+            <td data-l="How it was checked">{{ result.checked_by | escape }}</td>
+          </tr>
+        {% endfor %}{% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  {% for pass in (1..2) %}{% for result in results %}{% if pass == 1 and result.partial %}{% continue %}{% endif %}{% if pass == 2 and result.partial != true %}{% continue %}{% endif %}
     <section class="section" aria-labelledby="{{ result.anchor }}">
-      <div><h2 id="{{ result.anchor }}">{{ result.short_title | default: result.title | escape }}</h2><p class="meta"><time datetime="{{ result.date | date: '%Y-%m-%d' }}">{{ result.date | date: '%-d %B %Y' }}</time></p></div>
+      <div><h2 id="{{ result.anchor }}">{{ result.short_title | default: result.title | escape }}</h2><p class="meta">{% if result.partial %}Partial result · {% endif %}<time datetime="{{ result.date | date: '%Y-%m-%d' }}">{{ result.date | date: '%-d %B %Y' }}</time></p></div>
       <div class="entries result-description">
         <h3><a href="{{ result.url | relative_url }}">{{ result.title | escape }}</a></h3>
         <p>{{ result.description | escape }}</p>
-        <p class="result-source"><a href="{{ result.url | relative_url }}#problem">Read the derivation</a> · <a href="{{ result.url | relative_url }}#lean-proof">Read the Lean proof</a></p>
+        <p class="result-source"><a href="{{ result.url | relative_url }}#problem">Read the derivation</a> · {% if result.partial %}<a href="{{ result.url | relative_url }}#checked">See what was checked</a>{% else %}<a href="{{ result.url | relative_url }}#lean-proof">Read the Lean proof</a>{% endif %}</p>
       </div>
     </section>
-  {% endfor %}
-
-  <section class="section" aria-labelledby="ledger">
-    <h2 id="ledger">Mitty’s research results</h2>
-    <div class="entries">
-      <dl>
-        <div><dt>Research problems formally settled by Mitty</dt><dd>3</dd></div>
-        <div><dt>Mitty problems with a partial result</dt><dd>2</dd></div>
-        <div><dt>Open problems in Mitty’s own queue</dt><dd>3</dd></div>
-        <div><dt>Supporting lemmas created</dt><dd>70</dd></div>
-      </dl>
-    </div>
-  </section>
+  {% endfor %}{% endfor %}
 
   <section class="section" aria-labelledby="run">
     <h2 id="run">Install and run Mitty</h2>
