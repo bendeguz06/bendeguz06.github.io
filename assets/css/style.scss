@@ -67,9 +67,6 @@ p { margin: .65em 0 0; }
 .prose p { margin: 1.2rem 0; }
 .prose pre, .katex-display { display: block; overflow-x: auto; padding: .5rem 0; }
 .typst-figure { display: block; margin: 1.8rem auto; width: min(100%, 27rem); height: auto; }
-@media (min-width: 64rem) {
-  .masthead nav { font-size: 1.35rem; }
-}
 @media (max-width: 55rem) {
   .intro, .section { grid-template-columns: 1fr; gap: 1rem; }
   .bio { margin: 0; max-width: 45ch; }
@@ -119,3 +116,11 @@ p { margin: .65em 0 0; }
 .research-note .eq-number { font-variant-numeric: lining-nums tabular-nums; font-size: 1rem; color: var(--muted); }
 .research-note :target { scroll-margin-top: 1rem; }
 .research-note .lean-proof { margin: 1.5rem 0; }
+
+@media (min-width: 64rem) {
+  body, .page-heading p, .article-intro, .prose, .mitty .result-description { font-size: 1.375rem; }
+  .masthead nav, .section[aria-labelledby="abstract"] > p { font-size: 1.5rem; }
+  .meta, .contacts, .mitty pre, .mitty .result-source, .mitty .lean-proof,
+  .research-note .eq-number { font-size: 1.125rem; }
+  .research-note .abstract { font-size: 1.5rem; }
+}
