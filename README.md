@@ -53,7 +53,7 @@ GitHub Pages serves these figures as static files.
 
 ## Mitty proofs and disproofs
 
-Add a result to `_mitty_results/<slug>.html` with a title, date and unique HTML anchor in its front matter. Put its replayable Lean source in `mitty/proofs/<slug>.lean`. The project page displays the source and offers the same file for download. Jekyll checks for the matching file when building the page.
+Add each research note to `_mitty_results/<slug>.html` with a title, description, date and unique homepage anchor. Jekyll generates its article at `/mitty/<slug>/`. Place its replayable Lean source at `_includes/mitty-proofs/<slug>.lean` and use the download wrapper in `mitty/proofs/myers-perry.lean` as the model for `mitty/proofs/<slug>.lean`. Both the article and download render the same source. The build fails if the article’s proof source is missing.
 
 ## Cloudflare Pages
 

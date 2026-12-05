@@ -13,6 +13,11 @@ defaults:
       type: posts
     values:
       layout: post
+  - scope:
+      path: ""
+      type: mitty_results
+    values:
+      layout: mitty-note
 exclude:
   - CLAUDE.md
   - README.md
@@ -21,4 +26,6 @@ exclude:
   - wrangler.toml
   - vendor
 collections:
-  - mitty_results
+  mitty_results:
+    output: true
+    permalink: /mitty/:name/

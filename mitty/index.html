@@ -13,17 +13,12 @@ repository: https://github.com/bendeguz06/mitty
 
   {% assign results = site.mitty_results | sort: 'date' | reverse %}
   {% for result in results %}
-    {% assign proof_path = result.path | split: '/' | last | split: '.' | first | prepend: 'proofs/' | append: '.lean' %}
-    {% capture proof_code %}{% include_relative {{ proof_path }} %}{% endcapture %}
     <section class="section" aria-labelledby="{{ result.anchor }}">
-      <div><h2 id="{{ result.anchor }}">{{ result.title | escape }}</h2><p class="meta"><time datetime="{{ result.date | date: '%Y-%m-%d' }}">{{ result.date | date: '%-d %B %Y' }}</time></p></div>
+      <div><h2 id="{{ result.anchor }}">Research note</h2><p class="meta"><time datetime="{{ result.date | date: '%Y-%m-%d' }}">{{ result.date | date: '%-d %B %Y' }}</time></p></div>
       <div class="entries result-description">
-        {{ result.content }}
-        <details class="lean-proof">
-          <summary>Read the Lean proof</summary>
-          <p><a href="{{ proof_path }}" download>Download proof (.lean)</a></p>
-          <pre><code>{{ proof_code | escape }}</code></pre>
-        </details>
+        <h3><a href="{{ result.url | relative_url }}">{{ result.title | escape }}</a></h3>
+        <p>{{ result.description | escape }}</p>
+        <p class="result-source"><a href="{{ result.url | relative_url }}#problem">Read the derivation</a> · <a href="{{ result.url | relative_url }}#lean-proof">Read the Lean proof</a></p>
       </div>
     </section>
   {% endfor %}
