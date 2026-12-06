@@ -1,6 +1,6 @@
 ---
 layout: homepage
-bio: I'm 20, from Hungary, and a first-year physics student at ETH Zürich. I am mainly interested in whatever interests me at the moment.
+bio: I'm 20, from Hungary, and a first-year physics student at ETH Zürich. Interested in the automation of scientific discovery.
 ---
 
 <section class="section" aria-labelledby="projects" markdown="1">
