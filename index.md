@@ -13,7 +13,7 @@ bio: I'm 20, from Hungary, a first-year physics student at ETH Zürich and inter
 Solve physics with Claude Code. Lean checks the proofs and counterexamples.
 
 ### [Polya](https://github.com/Polya-gh/)
-<span class="meta">2026</span><br>
+<span class="meta">2026 · Discontinued</span><br>
 A community-based problem-solving platform for students of mathematics and physics.
 
 ### [Cellular Automata](https://github.com/bendeguz06/cellular-automata)
