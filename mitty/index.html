@@ -4,7 +4,6 @@ title: Mitty
 description: Solve physics with Claude Code. See Mitty’s research results, what is settled and what is partial, with their Lean proofs.
 repository: https://github.com/bendeguz06/mitty
 ---
-{% assign checkpoint = page.repository | append: '/blob/fbd1b2bcbf0f964e27ec0be37314a62651c744e2/' %}
 <article class="mitty">
   <header class="intro">
     <h1>Mitty</h1>
@@ -34,18 +33,33 @@ repository: https://github.com/bendeguz06/mitty
     </section>
   {% endfor %}{% endfor %}
 
+  <section class="section" aria-labelledby="how">
+    <h2 id="how">How it works</h2>
+    <div class="entries">
+      <p>Give Claude Code a conjecture from a physics paper: a plain statement, a URL or an arXiv id. The session plans, dispatches subagents and keeps a ledger. It never does the mathematics itself.</p>
+      <ol>
+        <li><h3>Intake and literature check</h3><p>A scout records the verbatim statement and its source. A literature checker searches arXiv, Scholar, zbMATH and forward citations, and stops any problem that is already solved.</p></li>
+        <li><h3>Formalize and freeze</h3><p>A formalizer writes the claim as a Lean statement over Physlib and Mathlib, with each physical assumption, such as positive mass or a sub-extremal horizon, as an explicit hypothesis. A separate reviewer compares it with the original text, and the reviewed statement is frozen under a fingerprint.</p></li>
+        <li><h3>Solve</h3><p>A computer agent explores small cases, numerics and counterexamples. Up to three solvers try different strategies without seeing each other’s work, and a fresh critic finds each attempt’s weakest step.</p></li>
+        <li><h3>Verify and record</h3><p>A claimed result must pass a fidelity check against the source, a novelty re-check, three adversarial verifiers and Lean’s kernel on the frozen statement. Only then is it marked settled. Special cases stay partial.</p></li>
+      </ol>
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="run">
     <h2 id="run">Install and run Mitty</h2>
     <div class="entries"><ol>
       <li><h3>Get the code</h3>
-        <p>Use a terminal with Git and Python 3.10 or later. Install <a href="https://github.com/leanprover/elan#installation">elan</a>, Lean’s toolchain manager. The SSH command below uses your GitHub key. Private repositories also require access from the owner.</p>
-        <pre><code>git clone --branch main git@github.com:bendeguz06/mitty.git
+        <p>Use a terminal with Git and Python 3.12 or later. Install <a href="https://github.com/leanprover/elan#installation">elan</a>, Lean’s toolchain manager, and <a href="https://claude.com/claude-code">Claude Code</a>.</p>
+        <pre><code>git clone https://github.com/bendeguz06/mitty.git
 cd mitty</code></pre>
-        <p>For HTTPS, use the clone URL under Code on GitHub.</p>
       </li>
-      <li><h3>Install the pinned Lean toolchain</h3>
-        <p>From the checkout, install the version recorded by this branch. The proof demo runs directly from the source tree.</p>
-        <pre><code>elan toolchain install "$(cat lean-toolchain)"</code></pre>
+      <li><h3>Install Lean and the lab’s tools</h3>
+        <p>From the checkout, install the pinned Lean toolchain, then build the Python environment and solvers. The check writes a table of what is installed. You can also run <code>/setup</code> inside Claude Code.</p>
+        <pre><code>elan toolchain install "$(cat lean-toolchain)"
+./setup.sh
+./setup.sh --check</code></pre>
+        <p><a href="{{ page.repository }}/blob/main/INSTALL.md">Full instructions for Linux, macOS and Windows</a></p>
       </li>
       <li><h3>Run the first proof</h3>
         <p>This demo needs no model account. One worker proves a cancellation lemma. A second retrieves that lemma and uses it to prove a fact about packet lengths.</p>
@@ -53,11 +67,11 @@ cd mitty</code></pre>
 python3 -m mitty research --store .mitty/demo/research.sqlite3 show empty-payload</code></pre>
         <p>Look for <code>B verified</code> in the demo output. The second command shows the packet proof and its dependencies. The full evidence is in <code>.mitty/demo/evidence.json</code>.</p>
       </li>
-      <li><h3>Try your own conjecture</h3>
-        <p>For an agent-led session, install and sign in to the Codex CLI. Put your statement in <code>conjecture.txt</code> and run these commands from the checkout. This workflow uses your model account.</p>
-        <pre><code>codex login status
-python3 -m mitty codex attack - &lt; conjecture.txt</code></pre>
-        <p><a href="{{ checkpoint }}docs/RUNNING.md">Research commands and Claude Code setup</a></p>
+      <li><h3>Attack your own problem</h3>
+        <p>Start Claude Code in the checkout. <code>/attack</code> runs the whole pipeline on one problem. <code>/hunt</code> finds open problems on its own and works through the queue. Both use your Claude account.</p>
+        <pre><code>claude
+/attack "&lt;a conjecture, URL or arXiv id&gt;"</code></pre>
+        <p><a href="{{ page.repository }}#the-pipeline">The full pipeline in the README</a></p>
       </li>
     </ol></div>
   </section>
@@ -66,9 +80,9 @@ python3 -m mitty codex attack - &lt; conjecture.txt</code></pre>
     <div><h2 id="branches">Branches and origins</h2></div>
     <div class="entries">
       <h3><a href="{{ page.repository }}/tree/main">main</a></h3>
-      <p>The default branch for installation. The <a href="{{ page.repository }}/tree/first-physics-result">first-physics-result</a> tag preserves the code, ledger and proof artifacts used for this page.</p>
-      <h3><a href="{{ page.repository }}/tree/codex">codex</a></h3>
-      <p>The Codex workflow branch includes the first physics checkpoint. The Codex runner is also available on main.</p>
+      <p>The default branch, and the one to install. It runs on Claude Code. The <a href="{{ page.repository }}/tree/first-physics-result">first-physics-result</a> tag preserves the code, ledger and proof artifacts of the first physics result.</p>
+      <h3><a href="{{ page.repository }}/tree/codex-adapter">codex-adapter</a></h3>
+      <p>An archived version that also includes the earlier Codex CLI runner. It is no longer maintained.</p>
       <h3>Upstream</h3>
       <p>Mitty is a fork of <a href="https://github.com/TRBF/kogaion">Kogaion</a>. Its discovery process, literature checks and adversarial review come from that project. Mitty adds reviewed Lean statements, kernel verification and a store of reusable proofs. <a href="https://kogaion-lab.com/">Visit the Kogaion lab</a>.</p>
     </div>
