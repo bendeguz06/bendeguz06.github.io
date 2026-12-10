@@ -9,15 +9,4 @@ layout: default
   <h2 id="abstract">Abstract</h2>
   <p>{{ page.bio | escape }}</p>
 </section>
-{% if site.posts.size > 0 %}
-<section class="section latest" aria-labelledby="blog-heading">
-  <div class="section-label">
-    <h2 id="blog-heading">Coffee Sesh</h2>
-    <a href="{{ '/blog/' | relative_url }}">All posts</a>
-  </div>
-  {% for post in site.posts limit:1 %}
-    {% include post-summary.html heading="h3" %}
-  {% endfor %}
-</section>
-{% endif %}
 {{ content }}

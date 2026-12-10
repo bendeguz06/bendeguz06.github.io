@@ -6,9 +6,7 @@ to `_site/`.
 
 - `_config.yml` holds personal information, social links and blog settings.
 - `index.md` contains the bio, projects and competitions. Its homepage layout
-  adds the landscape photograph and most recent post.
+  adds the landscape photograph.
 - `_layouts/default.html` contains the shared navigation and contact footer.
-- `blog/index.html` lists articles from `_posts/`. See `README.md` for the
-  LaTeX and Typst authoring conventions.
 - `assets/css/style.scss` styles the site. Leave the vendored original
   Strata assets under `assets/original/` intact.
