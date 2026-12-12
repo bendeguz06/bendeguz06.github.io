@@ -121,6 +121,7 @@ p { margin: .65em 0 0; }
 .research-note .equation { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .4rem; margin: 1.2rem 0; padding: .35rem 0; }
 .research-note .formula { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .2rem; }
 .research-note .formula math { margin: 0; }
+.research-note .inline-math { white-space: nowrap; }
 .research-note .eq-number { font-variant-numeric: lining-nums tabular-nums; font-size: 1rem; color: var(--muted); }
 .research-note :target { scroll-margin-top: 1rem; }
 .research-note .lean-proof { margin: 1.5rem 0; }

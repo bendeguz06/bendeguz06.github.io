@@ -10,7 +10,8 @@ bio: I'm 20, from Hungary, a first-year physics student at ETH Zürich and inter
 <div class="entries" markdown="1">
 ### [Mitty]({{ '/mitty/' | relative_url }})
 <span class="meta">2026</span><br>
-Solve physics with Claude Code. Lean checks the proofs and counterexamples.
+Solve physics with Claude Code. Lean checks the proofs and counterexamples of settled problems.<br>
+[Research draft on black hole entropy]({{ '/mitty/entropy-bounds/' | relative_url }}) · Unverified
 
 ### [Polya](https://github.com/Polya-gh/)
 <span class="meta">2026 · Discontinued</span><br>
