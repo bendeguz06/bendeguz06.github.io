@@ -133,3 +133,15 @@ p { margin: .65em 0 0; }
   .research-note .eq-number { font-size: 1.125rem; }
   .research-note .abstract { font-size: 1.5rem; }
 }
+
+#kerr-curve {
+  margin: 1.75rem auto;
+  padding: 1.15rem 0;
+  border-block: 1px solid var(--line);
+  font-size: 1rem;
+  .kerr-controls { display: flex; gap: 1rem; align-items: center; margin: .4rem 0 1rem; }
+  input { flex: 1; min-width: 0; accent-color: var(--accent); cursor: pointer; }
+  output { width: 3.2rem; color: var(--accent); font-weight: 600; }
+  svg { display: block; width: 100%; font-size: 16px; }
+  figcaption { margin-top: .8rem; color: var(--muted); }
+}

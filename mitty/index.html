@@ -25,11 +25,11 @@ repository: https://github.com/bendeguz06/mitty
 
   {% for draft in drafts %}
     <section class="section" aria-labelledby="{{ draft.anchor }}">
-      <div><h2 id="{{ draft.anchor }}">Research draft</h2><p class="meta">Unverified · <time datetime="{{ draft.date | date: '%Y-%m-%d' }}">{{ draft.date | date: '%-d %B %Y' }}</time></p></div>
+      <div><h2 id="{{ draft.anchor }}">Research draft</h2><p class="meta">{{ draft.draft_status | default: 'Unverified' | escape }} · <time datetime="{{ draft.date | date: '%Y-%m-%d' }}">{{ draft.date | date: '%-d %B %Y' }}</time></p></div>
       <div class="entries result-description">
         <h3><a href="{{ draft.url | relative_url }}">{{ draft.title | escape }}</a></h3>
         <p>{{ draft.description | escape }}</p>
-        <p class="result-source"><a href="{{ draft.url | relative_url }}">Read the note</a>{% if draft.pdf %} · <a href="{{ draft.pdf | relative_url }}">Draft PDF</a>{% endif %} · <a href="{{ draft.url | relative_url }}#checked">What was checked</a></p>
+        <p class="result-source"><a href="{{ draft.url | relative_url }}">Read the note</a>{% if draft.lean_proof %} · <a href="{{ draft.url | relative_url }}#lean-proof">Lean proofs</a>{% endif %}{% if draft.pdf %} · <a href="{{ draft.pdf | relative_url }}">Draft PDF</a>{% endif %} · <a href="{{ draft.url | relative_url }}#checked">What was checked</a></p>
       </div>
     </section>
   {% endfor %}
